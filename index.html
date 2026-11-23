@@ -4,7 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Ted Nguyen - Software developer who values pragmatism, minimalism, and efficiency.">
+<link rel="canonical" href="https://tednguyen.me/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ted nguyen">
+<meta property="og:title" content="ted nguyen">
+<meta property="og:description" content="Ted Nguyen - Software developer who values pragmatism, minimalism, and efficiency.">
+<meta property="og:url" content="https://tednguyen.me/">
+<meta property="og:image" content="https://tednguyen.me/ted.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ted nguyen">
+<meta name="twitter:description" content="Ted Nguyen - Software developer who values pragmatism, minimalism, and efficiency.">
+<meta name="twitter:image" content="https://tednguyen.me/ted.png">
 <title>ted nguyen</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ted Nguyen","url":"https://tednguyen.me/","jobTitle":"Software developer","sameAs":["https://github.com/tednguyendev","https://tednguyen.substack.com/","https://www.linkedin.com/in/ted-nguyen-90a825225"]}
+</script>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-H0QLVMEDVT"></script>
 <script>
@@ -192,6 +207,9 @@ i prefer:
   },
   {
     title: "open source",
+    seoTitle: "open source — ted nguyen",
+    seoDesc: "Open source projects by Ted Nguyen, a software developer who builds small useful tools.",
+    path: "/open-source",
     desc: `i love building things, those that help, even just a little.
 
 the following are my open source projects.`,
@@ -300,6 +318,26 @@ class TerminalApp {
     this.handleHash() || this.render();
   }
 
+  applySeo() {
+    const pg = data[this.idx];
+    const title = pg.seoTitle || (pg.title ? pg.title + ' — ted nguyen' : 'ted nguyen');
+    const desc = pg.seoDesc || 'Ted Nguyen - Software developer who values pragmatism, minimalism, and efficiency.';
+    const path = pg.path || '/';
+    const url = 'https://tednguyen.me' + path;
+    document.title = title;
+    const set = (sel, attr, value) => {
+      const el = document.querySelector(sel);
+      if (el) el.setAttribute(attr, value);
+    };
+    set('meta[name="description"]', 'content', desc);
+    set('link[rel="canonical"]', 'href', url);
+    set('meta[property="og:title"]', 'content', title);
+    set('meta[property="og:description"]', 'content', desc);
+    set('meta[property="og:url"]', 'content', url);
+    set('meta[name="twitter:title"]', 'content', title);
+    set('meta[name="twitter:description"]', 'content', desc);
+  }
+
   handleHash() {
     const hash = decodeURIComponent(window.location.hash.slice(1));
     if (!hash) return false;
@@ -325,7 +363,7 @@ class TerminalApp {
   updateHash() {
     const pg = data[this.idx];
     if (!pg.title) { history.replaceState(null, '', window.location.pathname); return; }
-    let hash = pg.title === 'get in touch' ? 'contact' : pg.title.toLowerCase();
+    let hash = pg.title === 'get in touch' ? 'contact' : pg.title.toLowerCase().replace(/\s+/g, '-');
     if (pg.items.length && this.selIdx >= 0) {
       hash += '/' + data[this.idx].items[this.selIdx].title.toLowerCase().replace(/\s+/g, '-');
     }
@@ -374,6 +412,7 @@ class TerminalApp {
       if (cb) cb();
     });
 
+    this.applySeo();
     this.els.prog.innerText = `${this.idx + 1} / ${data.length}`;
     this.els.prev.innerText = "< prev";
     this.els.prev.disabled = this.idx === 0;
