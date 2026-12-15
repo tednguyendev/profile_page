@@ -149,3 +149,9 @@ i loved learning in elementary school, when the things i studied felt tangible a
 by the time i reached middle school, i no longer saw the point, so i lost interest
 
 quitting university and realizing that i could make learning fun all by myself was one of the defining milestones in my life
+
+## contact
+
+email: tednguyen.dev@gmail.com
+
+linkedin: https://www.linkedin.com/in/ted-nguyen-90a825225
