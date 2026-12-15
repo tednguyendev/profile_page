@@ -113,7 +113,7 @@
 
   #doc {
     min-width: 0;
-    padding: 22px 22px 0;
+    padding: 22px;
   }
 
   details {
@@ -208,9 +208,7 @@
   }
 
   .contact-box {
-    grid-column: 2;
-    grid-row: 2;
-    margin: 0 22px 22px;
+    margin: 10px 0;
   }
 
   .contact-box form {
@@ -298,15 +296,11 @@
     }
 
     #doc {
-      padding: 16px 16px 0;
+      padding: 16px;
     }
 
     .content {
       padding-left: 20px;
-    }
-
-    .contact-box {
-      margin: 0 16px 16px;
     }
 
   }
@@ -502,6 +496,8 @@ source.split('\n').forEach(rawLine => {
 
   addParagraph(line.trim());
 });
+const contactBox = document.querySelector('.contact-box');
+if (contactBox) doc.appendChild(contactBox);
 }
 
 fetch(markdownPath)
